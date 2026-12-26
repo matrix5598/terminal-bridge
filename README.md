@@ -84,7 +84,11 @@ Anthropic's Remote Control is great for continuing one session. Terminal Bridge 
 
 Known limits (beta): the connector URL contains a secret, so treat it like a password; one computer per relay; approval links are shown in the chat, so open them yourself. OAuth sign-in and phone push approvals are on the roadmap.
 
-## Setup (about 10 minutes)
+## Quickstart on macOS (local, 5 minutes)
+
+Double-click `start-local.command`, subscribe to the shown topic in the ntfy app, restart Claude Desktop. Step by step with troubleshooting (English and German): **[QUICKSTART-macOS.md](QUICKSTART-macOS.md)**.
+
+## Setup with a hosted relay (about 10 minutes)
 
 Requirements: macOS or Linux, Python 3.10+, tmux (`brew install tmux`).
 

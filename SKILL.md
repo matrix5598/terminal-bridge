@@ -5,7 +5,9 @@ description: Operate the user's own computer terminals through the Terminal Brid
 
 # Terminal Bridge
 
-You can drive tmux sessions on the user's computer with these tools: `list_sessions`, `new_session`, `send_text`, `press_key`, `read_output`, `show_on_screen`, `pending_prompts`, `answer_prompt`, `recent_events`, `approval_status`.
+You can drive tmux sessions on the user's computer with these tools: `list_sessions`, `new_session`, `send_text`, `press_key`, `read_output`, `show_on_screen`, `pending_prompts`, `answer_prompt`, `recent_events`, `approval_status`, `open_app`, `running_apps`, `terminal_windows`.
+
+Plain Terminal windows cannot be controlled. Work in tmux sessions (`new_session`) and use `show_on_screen` to make them visible. Use `open_app` to start an allowed app such as Roblox Studio, Xcode or Unity Hub when a task needs it.
 
 When the user comes back or asks "what's going on?", call `recent_events` and `pending_prompts` first and summarise: which sessions finished, which are waiting and for what.
 

@@ -160,8 +160,48 @@ def op_pending(cfg, a):
             out.append({"session": name, "question": p["question"], "options": p["options"], "prompt_hash": p["hash"], "context": p["context"][-400:]})
     return {"ok": True, "waiting": out}
 
+APP_RE = re.compile(r"^[A-Za-z0-9 ._-]{1,60}$")
+DEFAULT_APPS = ["RobloxStudio", "Roblox Studio", "Terminal", "iTerm", "Claude", "Visual Studio Code", "Xcode", "Simulator", "Unity Hub", "Google Chrome", "Finder"]
+
+def op_open_app(cfg, a):
+    """Open (or bring forward) an allowed macOS app, optionally with a file or folder inside an allowed root."""
+    app = str(a.get("app", "")).strip()
+    allowed = cfg.get("allowed_apps") or DEFAULT_APPS
+    if not APP_RE.match(app) or app not in allowed:
+        return {"ok": False, "error": f"App not allowed. Allowed: {allowed}"}
+    if sys.platform != "darwin":
+        return {"ok": False, "error": "open_app works on macOS only."}
+    cmd = ["open", "-a", app]
+    path = a.get("path")
+    if path:
+        p = str(Path(os.path.expanduser(str(path))).resolve())
+        if not any(p == r or p.startswith(r + os.sep) for r in cfg["allowed_roots"]):
+            return {"ok": False, "error": "Path is outside the allowed folders."}
+        cmd.append(p)
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=20)
+    return {"ok": r.returncode == 0, "opened": app, "error": r.stderr.strip() or None}
+
+def op_apps(cfg, a):
+    """Which allowed apps are running right now."""
+    if sys.platform != "darwin":
+        return {"ok": True, "running": []}
+    r = subprocess.run(["osascript", "-e", 'tell application "System Events" to get name of every process whose background only is false'],
+                       capture_output=True, text=True, timeout=10)
+    names = [n.strip() for n in r.stdout.split(",") if n.strip()]
+    return {"ok": r.returncode == 0, "running": names, "allowed": cfg.get("allowed_apps") or DEFAULT_APPS}
+
+def op_terminal_windows(cfg, a):
+    """List open macOS Terminal windows (title and working tab process). Plain Terminal windows are read-only for the bridge: use new_session for control."""
+    if sys.platform != "darwin":
+        return {"ok": True, "windows": []}
+    script = 'set out to ""\ntell application "Terminal"\nrepeat with w in windows\nset out to out & (name of w) & "\n"\nend repeat\nend tell\nreturn out'
+    r = subprocess.run(["osascript", "-e", script], capture_output=True, text=True, timeout=10)
+    return {"ok": r.returncode == 0, "windows": [l for l in r.stdout.splitlines() if l.strip()],
+            "note": "Only tmux sessions can be driven. Start or reuse one with new_session; show_on_screen opens it visibly."}
+
 OPS = {"list_sessions": op_list, "answer": op_answer, "pending_prompts": op_pending, "new_session": op_new, "send_text": op_send, "press_key": op_key,
-       "read_output": op_read, "show_on_screen": op_show}
+       "read_output": op_read, "show_on_screen": op_show,
+       "open_app": op_open_app, "running_apps": op_apps, "terminal_windows": op_terminal_windows}
 
 def handle(cfg, op, args, approved):
     if (HOME / "PAUSE").exists():

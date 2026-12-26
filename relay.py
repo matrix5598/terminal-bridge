@@ -45,6 +45,12 @@ TOOLS = [
      "inputSchema": {"type": "object", "properties": {"session": {"type": "string"}, "lines": {"type": "integer", "default": 60}}, "required": ["session"]}},
     {"name": "show_on_screen", "description": "Open the session in a visible Terminal window on the computer, so the user sees it when they are back.",
      "inputSchema": {"type": "object", "properties": {"session": {"type": "string"}}, "required": ["session"]}},
+    {"name": "open_app", "description": "Open or bring forward an allowed app on the user's Mac (e.g. 'RobloxStudio', 'Terminal', 'Claude'), optionally with a file or folder inside the allowed folders.",
+     "inputSchema": {"type": "object", "properties": {"app": {"type": "string"}, "path": {"type": "string"}}, "required": ["app"]}},
+    {"name": "running_apps", "description": "List which apps are currently running on the Mac, plus the allow-list for open_app.",
+     "inputSchema": {"type": "object", "properties": {}}},
+    {"name": "terminal_windows", "description": "List the titles of open macOS Terminal windows. They are read-only; control goes through tmux sessions (new_session).",
+     "inputSchema": {"type": "object", "properties": {}}},
     {"name": "pending_prompts", "description": "List sessions that are stuck waiting for an answer (Claude Code permission prompts, yes/no questions) with their options.",
      "inputSchema": {"type": "object", "properties": {}}},
     {"name": "answer_prompt", "description": "Answer a waiting prompt with one of its options (e.g. '1' for Yes). Prompts that contain risky commands need the user's approval link.",
@@ -126,7 +132,7 @@ async def mcp(request: web.Request):
             continue
         if method == "initialize":
             res = {"protocolVersion": params.get("protocolVersion", "2025-06-18"), "capabilities": {"tools": {"listChanged": False}},
-                   "serverInfo": {"name": "terminal-bridge", "version": "0.1.0"},
+                   "serverInfo": {"name": "terminal-bridge", "version": "0.2.0"},
                    "instructions": "Drive tmux sessions on the user's own computer. Read output after sending text. Never try to bypass approvals."}
         elif method == "ping":
             res = {}
