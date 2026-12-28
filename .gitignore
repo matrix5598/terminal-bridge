@@ -1,6 +1,17 @@
 __pycache__/
 *.pyc
+.pytest_cache/
+.venv/
+venv/
 .env
+.env.*
 *.pem
 *.key
+*.p12
 token
+connector
+pin-hash
+relay.env
+ntfy-topic
+audit.log
+*.cast
