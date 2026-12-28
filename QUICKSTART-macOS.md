@@ -27,7 +27,7 @@ Or start it with a project, so it opens Claude Code there right away:
 
 What happens:
 1. tmux, asciinema and the Python packages are installed if missing.
-2. Secrets are created once and stored only in the macOS Keychain. If macOS asks whether `security` may access the Keychain, click **Always Allow**.
+2. Secrets are created once and stored only in the macOS Keychain. If macOS asks whether `security` may access the Keychain, click **Always Allow**. On the first run you can choose an optional approval PIN (only its hash is stored). Press Enter to skip.
 3. Relay and agent start in tmux sessions `tb-relay` and `tb-agent`, bound to 127.0.0.1 only.
 4. Claude Desktop gets a `terminal-bridge` entry (a backup of your config is saved first).
 5. If you passed a project, Claude Code starts there in a recorded tmux session and opens in a Terminal window.
@@ -51,6 +51,9 @@ Keep the topic private. Anyone who knows it can read your pushes.
 
 ## Step 5: Restart Claude Desktop once
 Quit Claude Desktop with `Cmd+Q` and open it again. Now ask: *"List my terminal sessions."*
+
+## Approvals
+If the AI wants to run something risky, or to confirm a risky Claude Code prompt, it gets **Blocked for safety** and shows you a link. Open it yourself, check the command and tap **Approve** or **Deny**. Never let the AI open it for you. Your existing `~/.terminal-bridge/config.json` is kept when you start the script again (set `TB_ROOTS=~/dev` to rewrite it).
 
 ## Daily use
 - Watch a session: `tmux attach -t <name>` (leave it running: `Ctrl+b`, then `d`)
@@ -98,7 +101,7 @@ Oder direkt mit Projekt starten:
 
 Das passiert:
 1. tmux, asciinema und die Python-Pakete werden installiert, falls sie fehlen.
-2. Die Schlüssel werden einmal erzeugt und nur im macOS-Schlüsselbund gespeichert. Fragt macOS, ob `security` zugreifen darf, auf **Immer erlauben** klicken.
+2. Die Schlüssel werden einmal erzeugt und nur im macOS-Schlüsselbund gespeichert. Fragt macOS, ob `security` zugreifen darf, auf **Immer erlauben** klicken. Beim ersten Start kannst du eine optionale Freigabe-PIN wählen (gespeichert wird nur ihr Hash). Mit Enter überspringen.
 3. Relay und Agent starten in den tmux-Sessions `tb-relay` und `tb-agent`, nur auf 127.0.0.1.
 4. Claude Desktop bekommt den Eintrag `terminal-bridge`. Vorher wird deine Konfiguration gesichert.
 5. Mit Projekt startet Claude Code dort in einer aufgezeichneten tmux-Session und öffnet sich im Terminal.
@@ -122,6 +125,9 @@ Das Thema nicht weitergeben. Wer es kennt, kann deine Pushes mitlesen.
 
 ## Schritt 5: Claude Desktop einmal neu starten
 Mit `Cmd+Q` beenden und neu öffnen. Dann fragen: *„Zeig meine Terminal-Sessions.“*
+
+## Freigaben
+Will die KI etwas Riskantes ausführen oder eine riskante Rückfrage von Claude Code bestätigen, bekommt sie **Blocked for safety** und zeigt dir einen Link. Öffne ihn selbst, prüfe den Befehl und tippe auf **Approve** oder **Deny**. Lass die KI den Link nie selbst öffnen. Deine vorhandene `~/.terminal-bridge/config.json` bleibt beim erneuten Start erhalten (mit `TB_ROOTS=~/dev` wird sie neu geschrieben).
 
 ## Im Alltag
 - Session ansehen: `tmux attach -t <name>` (laufen lassen und verlassen: `Ctrl+b`, dann `d`)
